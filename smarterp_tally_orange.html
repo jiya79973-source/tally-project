@@ -1,0 +1,1216 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+:root{
+--c0:#0f1117;--c1:#1a1d27;--c2:#252836;--c3:#2e3245;
+--ink:#e8eaf0;--ink2:#a0a8c0;--ink3:#6b7490;
+--acc:#f97316;--acc2:#c2410c;--acc-bg:rgba(249,115,22,.15);
+--grn:#22c55e;--grn-bg:rgba(34,197,94,.12);--grn-t:#4ade80;
+--red:#ef4444;--red-bg:rgba(239,68,68,.12);--red-t:#f87171;
+--amb:#f59e0b;--amb-bg:rgba(245,158,11,.12);--amb-t:#fbbf24;
+--pur:#a855f7;--pur-bg:rgba(168,85,247,.12);
+--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.12);
+--r:5px;font-family:'SF Pro Text',system-ui,sans-serif;font-size:13px
+}
+body{background:var(--c0);color:var(--ink);margin:0}
+.app{display:flex;height:100vh;min-height:640px;background:var(--c0)}
+
+/* SIDEBAR */
+.sb{width:220px;background:var(--c1);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.sb-logo{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:var(--c2)}
+.logo-box{width:30px;height:30px;background:var(--acc);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
+.logo-ver{font-size:10px;color:var(--ink3)}
+.sb-co{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--c2)}
+.sb-co-name{font-size:12px;font-weight:600;color:var(--acc);cursor:pointer;display:flex;align-items:center;gap:6px}
+.sb-co-fy{font-size:10px;color:var(--ink3);margin-top:1px}
+.sb-sec{padding:8px 14px 3px;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:9px;padding:7px 12px;border-radius:var(--r);cursor:pointer;color:var(--ink2);margin:1px 6px;font-size:12px;font-weight:500;transition:all .12s;border:1px solid transparent;position:relative}
+.ni:hover{background:var(--c3);color:var(--ink)}
+.ni.act{background:var(--acc-bg);color:var(--acc);border-color:rgba(249,115,22,.3)}
+.ni i{font-size:15px;width:17px;flex-shrink:0}
+.ni .hk{margin-left:auto;font-size:9px;color:var(--ink3);background:var(--c3);padding:1px 5px;border-radius:3px;font-family:monospace}
+.ni.act .hk{color:var(--acc);background:var(--acc-bg)}
+.sb-foot{margin-top:auto;padding:10px;border-top:1px solid var(--line)}
+.sb-user{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);background:var(--c2)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{background:var(--c1);border-bottom:1px solid var(--line);padding:0 18px;height:46px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.pg-title{font-size:14px;font-weight:600;color:var(--ink)}
+.breadcrumb{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:4px}
+.tb-acts{margin-left:auto;display:flex;gap:6px;align-items:center}
+.content{flex:1;overflow-y:auto;padding:16px;background:var(--c0)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:var(--r);border:1px solid var(--line2);background:var(--c2);color:var(--ink);font-size:12px;cursor:pointer;font-weight:500;transition:all .12s;white-space:nowrap}
+.btn:hover{background:var(--c3);border-color:rgba(255,255,255,.2)}
+.btn-p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn-p:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn-grn{background:var(--grn-bg);color:var(--grn-t);border-color:rgba(34,197,94,.25)}
+.btn-red{background:var(--red-bg);color:var(--red-t);border-color:rgba(239,68,68,.25)}
+.btn-sm{padding:3px 8px;font-size:11px}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn-ghost:hover{background:var(--c2);color:var(--ink)}
+
+/* CARDS / PANELS */
+.card{background:var(--c1);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.card-t{font-size:13px;font-weight:600;color:var(--ink)}
+.card-body{padding:16px}
+
+/* STATS */
+.stat{background:var(--c1);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat-label{font-size:10px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.stat-val{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.5px}
+.stat-sub{font-size:11px;margin-top:3px;color:var(--ink3)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{text-align:left;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line2);background:var(--c2);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--c2)}
+tbody tr.sel-row td{background:var(--acc-bg);color:var(--ink)}
+.amt{font-family:'SF Mono',monospace;text-align:right}
+.num{text-align:right}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.02em}
+.b-grn{background:var(--grn-bg);color:var(--grn-t)}
+.b-red{background:var(--red-bg);color:var(--red-t)}
+.b-amb{background:var(--amb-bg);color:var(--amb-t)}
+.b-acc{background:var(--acc-bg);color:var(--acc)}
+.b-pur{background:var(--pur-bg);color:var(--pur)}
+.b-gray{background:var(--c3);color:var(--ink2)}
+
+/* FORMS */
+.form-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-end}
+.fg{display:flex;flex-direction:column;flex:1;min-width:0}
+.fg.w80{max-width:80px;flex:none}
+.fg.w100{max-width:100px;flex:none}
+.fg.w120{max-width:120px;flex:none}
+.fg.w140{max-width:140px;flex:none}
+.fg.w160{max-width:160px;flex:none}
+.fg.w200{max-width:200px;flex:none}
+label{font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+input,select,textarea{width:100%;padding:6px 9px;border:1px solid var(--line2);border-radius:var(--r);font-size:12px;background:var(--c2);color:var(--ink);outline:none;transition:border-color .12s;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(249,115,22,.2)}
+select option{background:var(--c2);color:var(--ink)}
+textarea{resize:vertical;min-height:50px}
+input[readonly]{background:var(--c3);color:var(--ink3);cursor:default}
+.req{color:var(--red)}
+.hint{font-size:10px;color:var(--ink3);margin-top:2px}
+
+/* GRID */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+
+/* PAGES */
+.pg{display:none}.pg.on{display:block}
+
+/* SHORTCUT BAR */
+.kb-bar{background:var(--c1);border-top:1px solid var(--line);padding:5px 18px;display:flex;gap:14px;align-items:center;flex-shrink:0;flex-wrap:wrap}
+.kb-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink3)}
+.kbd{background:var(--c3);border:1px solid var(--line2);border-radius:3px;padding:1px 5px;font-size:10px;font-family:monospace;color:var(--ink2)}
+
+/* VOUCHER EDITOR */
+.vch-table table{table-layout:auto}
+.vch-table th,.vch-table td{padding:6px 8px}
+.line-inp{background:transparent;border:none;outline:none;color:var(--ink);font-size:12px;width:100%;padding:2px 4px;font-family:inherit}
+.line-inp:focus{background:var(--c3);border-radius:3px}
+.line-sel{background:transparent;border:none;outline:none;color:var(--ink);font-size:12px;width:100%;font-family:inherit}
+.line-sel:focus{background:var(--c3);border-radius:3px}
+.vch-foot td{background:var(--c2);font-weight:600;border-top:1px solid var(--line2)}
+.vch-grand{font-size:15px;color:var(--acc);font-weight:700}
+
+/* MODAL */
+.moverlay{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100}
+.modal{background:var(--c1);border:1px solid var(--line2);border-radius:10px;width:680px;max-width:98%;max-height:92%;overflow-y:auto}
+.modal-h{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--c1);z-index:1}
+.modal-t{font-size:14px;font-weight:600;color:var(--ink)}
+.modal-body{padding:18px}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:var(--c1)}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{padding:8px 14px;font-size:12px;font-weight:500;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .12s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* REPORT */
+.rpt-line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.rpt-line:last-child{border:none}
+.rpt-indent{padding-left:20px;color:var(--ink2)}
+.rpt-bold{font-weight:600;color:var(--ink)}
+.rpt-total{font-weight:700;background:var(--c2);margin:0 -16px;padding:10px 16px;border-top:1px solid var(--line2)}
+
+/* TOAST */
+.toast{position:absolute;bottom:60px;right:16px;background:var(--c2);border:1px solid var(--grn);color:var(--grn-t);padding:8px 14px;border-radius:6px;font-size:12px;font-weight:500;z-index:200;display:none}
+
+/* LEDGER SELECTOR POPUP */
+.ls-pop{position:absolute;background:var(--c2);border:1px solid var(--line2);border-radius:6px;width:260px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4);max-height:220px;overflow-y:auto}
+.ls-item{padding:7px 12px;cursor:pointer;font-size:12px;color:var(--ink)}
+.ls-item:hover,.ls-item.ls-sel{background:var(--acc-bg);color:var(--acc)}
+.ls-empty{padding:10px 12px;color:var(--ink3);font-size:12px}
+
+/* PRINT */
+.print-only{display:none}
+.inv-box{border:1px solid var(--line2);border-radius:6px;padding:14px;background:var(--c2);font-size:12px;line-height:1.6;color:var(--ink)}
+</style>
+
+<h2 class="sr-only">SmartERP — full Tally-inspired accounting system with keyboard navigation</h2>
+
+<div class="app" id="APP" style="position:relative">
+
+<!-- SIDEBAR -->
+<nav class="sb" id="SIDEBAR">
+  <div class="sb-logo">
+    <div class="logo-box">S</div>
+    <div><div class="logo-text">SmartERP</div><div class="logo-ver">v2.0 · TallyMode</div></div>
+  </div>
+  <div class="sb-co">
+    <div class="sb-co-name" onclick="openCompanyModal()"><i class="ti ti-building-store" aria-hidden="true" style="font-size:13px"></i> Mehta Traders Pvt Ltd <i class="ti ti-chevron-down" aria-hidden="true" style="font-size:11px;margin-left:auto"></i></div>
+    <div class="sb-co-fy">Financial Year: Apr 2025 – Mar 2026</div>
+  </div>
+
+  <div class="sb-sec">Gateway</div>
+  <div class="ni act" data-pg="dash" onclick="nav('dash',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard<span class="hk">F1</span></div>
+
+  <div class="sb-sec">Masters</div>
+  <div class="ni" data-pg="ledger" onclick="nav('ledger',this)"><i class="ti ti-book-2" aria-hidden="true"></i>Ledger<span class="hk">F2</span></div>
+  <div class="ni" data-pg="stock" onclick="nav('stock',this)"><i class="ti ti-packages" aria-hidden="true"></i>Stock Items<span class="hk">F3</span></div>
+  <div class="ni" data-pg="groups" onclick="nav('groups',this)"><i class="ti ti-folder-open" aria-hidden="true"></i>Groups<span class="hk">F4</span></div>
+
+  <div class="sb-sec">Vouchers</div>
+  <div class="ni" data-pg="sales" onclick="nav('sales',this)"><i class="ti ti-receipt-2" aria-hidden="true"></i>Sales<span class="hk">F5</span></div>
+  <div class="ni" data-pg="purchase" onclick="nav('purchase',this)"><i class="ti ti-truck" aria-hidden="true"></i>Purchase<span class="hk">F6</span></div>
+  <div class="ni" data-pg="receipt" onclick="nav('receipt',this)"><i class="ti ti-cash" aria-hidden="true"></i>Receipt<span class="hk">F7</span></div>
+  <div class="ni" data-pg="payment" onclick="nav('payment',this)"><i class="ti ti-credit-card" aria-hidden="true"></i>Payment<span class="hk">F8</span></div>
+  <div class="ni" data-pg="journal" onclick="nav('journal',this)"><i class="ti ti-file-text" aria-hidden="true"></i>Journal<span class="hk">F9</span></div>
+  <div class="ni" data-pg="contra" onclick="nav('contra',this)"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Contra<span class="hk">F10</span></div>
+
+  <div class="sb-sec">Reports</div>
+  <div class="ni" data-pg="daybook" onclick="nav('daybook',this)"><i class="ti ti-calendar-week" aria-hidden="true"></i>Day Book</div>
+  <div class="ni" data-pg="ledgerrpt" onclick="nav('ledgerrpt',this)"><i class="ti ti-list-details" aria-hidden="true"></i>Ledger Report</div>
+  <div class="ni" data-pg="trial" onclick="nav('trial',this)"><i class="ti ti-scale" aria-hidden="true"></i>Trial Balance</div>
+  <div class="ni" data-pg="pl" onclick="nav('pl',this)"><i class="ti ti-trending-up" aria-hidden="true"></i>P&amp;L</div>
+  <div class="ni" data-pg="bs" onclick="nav('bs',this)"><i class="ti ti-chart-donut" aria-hidden="true"></i>Balance Sheet</div>
+  <div class="ni" data-pg="gst" onclick="nav('gst',this)"><i class="ti ti-building-bank" aria-hidden="true"></i>GST Returns</div>
+  <div class="ni" data-pg="stock_rpt" onclick="nav('stock_rpt',this)"><i class="ti ti-box" aria-hidden="true"></i>Stock Summary</div>
+
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="av">A</div>
+      <div><div style="font-size:11px;font-weight:600;color:var(--ink)">Admin</div><div style="font-size:10px;color:var(--ink3)">Full Access</div></div>
+      <button class="btn-ghost btn btn-sm" style="margin-left:auto" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN AREA -->
+<div class="main">
+<div class="topbar">
+  <div class="breadcrumb"><span id="bc-root" style="color:var(--ink2)">Gateway</span><i class="ti ti-chevron-right" aria-hidden="true" style="font-size:11px"></i><span id="bc-cur" style="color:var(--ink)">Dashboard</span></div>
+  <div class="tb-acts" id="TOP-ACTS"></div>
+</div>
+
+<!-- ====== PAGES ====== -->
+<div class="content" id="CONTENT">
+
+<!-- DASHBOARD -->
+<div class="pg on" id="pg-dash">
+  <div class="g4">
+    <div class="stat"><div class="stat-label">Sales – Jun</div><div class="stat-val" id="s-sales">₹0</div><div class="stat-sub" id="s-sales-cnt">0 vouchers</div></div>
+    <div class="stat"><div class="stat-label">Purchase – Jun</div><div class="stat-val" id="s-pur">₹0</div><div class="stat-sub" id="s-pur-cnt">0 vouchers</div></div>
+    <div class="stat"><div class="stat-label">Receivable</div><div class="stat-val" style="color:var(--acc)" id="s-recv">₹0</div><div class="stat-sub">Sundry Debtors</div></div>
+    <div class="stat"><div class="stat-label">Payable</div><div class="stat-val" style="color:var(--red-t)" id="s-pay">₹0</div><div class="stat-sub">Sundry Creditors</div></div>
+  </div>
+  <div class="g3">
+    <div class="stat"><div class="stat-label">Cash in Hand</div><div class="stat-val" style="color:var(--grn-t)" id="s-cash">₹0</div></div>
+    <div class="stat"><div class="stat-label">Bank Balance</div><div class="stat-val" id="s-bank">₹0</div></div>
+    <div class="stat"><div class="stat-label">GST Payable</div><div class="stat-val" style="color:var(--amb-t)" id="s-gst">₹0</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h"><i class="ti ti-receipt-2" aria-hidden="true" style="color:var(--acc)"></i><span class="card-t">Recent Sales</span><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="nav('sales',document.querySelector('[data-pg=sales]'))">View all</button></div>
+      <div class="tbl-wrap"><table><thead><tr><th style="width:70px">No</th><th>Party</th><th style="width:80px">Date</th><th style="width:90px" class="amt">Amount</th><th style="width:70px">Status</th></tr></thead><tbody id="dash-sales"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><i class="ti ti-truck" aria-hidden="true" style="color:var(--grn-t)"></i><span class="card-t">Recent Purchases</span><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="nav('purchase',document.querySelector('[data-pg=purchase]'))">View all</button></div>
+      <div class="tbl-wrap"><table><thead><tr><th style="width:70px">No</th><th>Supplier</th><th style="width:80px">Date</th><th style="width:90px" class="amt">Amount</th><th style="width:70px">Status</th></tr></thead><tbody id="dash-purch"></tbody></table></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h"><i class="ti ti-alert-triangle" aria-hidden="true" style="color:var(--amb-t)"></i><span class="card-t">Low Stock Alerts</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Item</th><th class="num" style="width:70px">Stock</th><th class="num" style="width:70px">Reorder</th></tr></thead><tbody id="low-stock"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><i class="ti ti-keyboard" aria-hidden="true" style="color:var(--pur)"></i><span class="card-t">Keyboard shortcuts</span></div>
+      <div class="card-body" style="padding:10px 16px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px">
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F1</span> Dashboard</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F2</span> Ledger</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F3</span> Stock</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F4</span> Groups</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F5</span> Sales</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F6</span> Purchase</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F7</span> Receipt</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F8</span> Payment</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F9</span> Journal</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">F10</span> Contra</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">Alt+L</span> New Ledger</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">Alt+I</span> New Item</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">Ctrl+S</span> Save</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">Esc</span> Close/Back</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid var(--line)"><span class="kbd">Alt+N</span> New Voucher</div>
+          <div style="font-size:11px;color:var(--ink2);padding:3px 0"><span class="kbd">Ctrl+F</span> Search</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEDGER LIST -->
+<div class="pg" id="pg-ledger">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap">
+    <div style="position:relative;flex:1;max-width:280px"><i class="ti ti-search" aria-hidden="true" style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px"></i><input style="padding-left:30px" placeholder="Search ledgers… (Ctrl+F)" id="ledger-search" oninput="renderLedger()"></div>
+    <select id="ledger-type-filter" style="width:140px" onchange="renderLedger()"><option value="">All types</option><option value="customer">Customer</option><option value="supplier">Supplier</option><option value="income">Income</option><option value="expense">Expense</option><option value="bank">Bank/Cash</option></select>
+    <button class="btn btn-p" onclick="openLedgerForm()" id="new-ledger-btn"><i class="ti ti-plus" aria-hidden="true"></i> New Ledger (Alt+L)</button>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table style="table-layout:fixed">
+        <thead><tr><th style="width:200px">Ledger Name</th><th style="width:130px">Group</th><th style="width:90px">Type</th><th style="width:140px">GSTIN</th><th style="width:100px">Phone</th><th style="width:90px" class="amt">Balance</th><th style="width:50px"></th></tr></thead>
+        <tbody id="ledger-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- STOCK ITEMS -->
+<div class="pg" id="pg-stock">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+    <div style="position:relative;flex:1;max-width:280px"><i class="ti ti-search" aria-hidden="true" style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px"></i><input style="padding-left:30px" placeholder="Search items…" id="stock-search" oninput="renderStock()"></div>
+    <select id="stock-cat-filter" style="width:140px" onchange="renderStock()"><option value="">All categories</option></select>
+    <button class="btn btn-p" onclick="openStockForm()" id="new-stock-btn"><i class="ti ti-plus" aria-hidden="true"></i> New Item (Alt+I)</button>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table style="table-layout:fixed">
+        <thead><tr><th style="width:180px">Item Name</th><th style="width:100px">Category</th><th style="width:55px">Unit</th><th style="width:65px" class="num">Opening</th><th style="width:65px" class="num">Current</th><th style="width:80px" class="amt">Sale Rate</th><th style="width:80px" class="amt">Pur Rate</th><th style="width:55px" class="num">GST%</th><th style="width:60px">HSN</th><th style="width:40px"></th></tr></thead>
+        <tbody id="stock-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- GROUPS -->
+<div class="pg" id="pg-groups">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+    <button class="btn btn-p" onclick="openGroupForm()"><i class="ti ti-plus" aria-hidden="true"></i> New Group</button>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h"><span class="card-t">Default Groups</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Group Name</th><th style="width:100px">Nature</th><th style="width:70px">Count</th></tr></thead><tbody id="default-groups-tbl"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="card-t">Custom Groups</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Group Name</th><th style="width:100px">Under</th><th style="width:40px"></th></tr></thead><tbody id="custom-groups-tbl"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOUCHER LIST (shared template for Sales/Purchase/Receipt/Payment/Journal/Contra) -->
+<div class="pg" id="pg-sales"><div id="vlist-sales"></div></div>
+<div class="pg" id="pg-purchase"><div id="vlist-purchase"></div></div>
+<div class="pg" id="pg-receipt"><div id="vlist-receipt"></div></div>
+<div class="pg" id="pg-payment"><div id="vlist-payment"></div></div>
+<div class="pg" id="pg-journal"><div id="vlist-journal"></div></div>
+<div class="pg" id="pg-contra"><div id="vlist-contra"></div></div>
+
+<!-- DAY BOOK -->
+<div class="pg" id="pg-daybook">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+    <input type="date" id="daybook-date" style="width:150px" onchange="renderDayBook()">
+    <select id="daybook-type" style="width:120px" onchange="renderDayBook()"><option value="">All types</option><option>Sales</option><option>Purchase</option><option>Receipt</option><option>Payment</option><option>Journal</option><option>Contra</option></select>
+    <button class="btn btn-sm" onclick="exportDayBook()"><i class="ti ti-download" aria-hidden="true"></i> Export</button>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap"><table style="table-layout:fixed"><thead><tr><th style="width:80px">Date</th><th style="width:80px">Type</th><th style="width:70px">No</th><th>Particulars</th><th style="width:90px" class="amt">Debit</th><th style="width:90px" class="amt">Credit</th></tr></thead><tbody id="daybook-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- LEDGER REPORT -->
+<div class="pg" id="pg-ledgerrpt">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+    <select id="lrpt-ledger" style="width:220px" onchange="renderLedgerRpt()"><option value="">Select Ledger…</option></select>
+    <input type="date" id="lrpt-from" style="width:140px" onchange="renderLedgerRpt()">
+    <span style="color:var(--ink3);font-size:12px">to</span>
+    <input type="date" id="lrpt-to" style="width:140px" onchange="renderLedgerRpt()">
+  </div>
+  <div class="card" id="lrpt-card">
+    <div class="card-body" style="color:var(--ink3);text-align:center;padding:40px">Select a ledger to view transactions</div>
+  </div>
+</div>
+
+<!-- TRIAL BALANCE -->
+<div class="pg" id="pg-trial">
+  <div class="card">
+    <div class="card-h"><span class="card-t">Trial Balance</span><span style="margin-left:auto;font-size:11px;color:var(--ink3)">As of 30 Jun 2026</span></div>
+    <div class="tbl-wrap"><table style="table-layout:fixed"><thead><tr><th>Ledger Name</th><th style="width:110px" class="amt">Debit (Dr)</th><th style="width:110px" class="amt">Credit (Cr)</th></tr></thead><tbody id="trial-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- P&L -->
+<div class="pg" id="pg-pl">
+  <div class="g2">
+    <div class="card"><div class="card-h"><span class="card-t">Income</span></div><div class="card-body" style="padding:0 16px" id="pl-income"></div></div>
+    <div class="card"><div class="card-h"><span class="card-t">Expenditure</span></div><div class="card-body" style="padding:0 16px" id="pl-exp"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="card-body"><div class="rpt-line rpt-bold" style="font-size:14px"><span>Net Profit / (Loss)</span><span class="amt" id="pl-net" style="font-size:16px"></span></div></div></div>
+</div>
+
+<!-- BALANCE SHEET -->
+<div class="pg" id="pg-bs">
+  <div class="g2">
+    <div class="card"><div class="card-h"><span class="card-t">Liabilities</span></div><div class="card-body" style="padding:0 16px" id="bs-liab"></div></div>
+    <div class="card"><div class="card-h"><span class="card-t">Assets</span></div><div class="card-body" style="padding:0 16px" id="bs-assets"></div></div>
+  </div>
+</div>
+
+<!-- GST RETURNS -->
+<div class="pg" id="pg-gst">
+  <div class="tabs">
+    <div class="tab on" onclick="gstTab('gstr1',this)">GSTR-1</div>
+    <div class="tab" onclick="gstTab('gstr3b',this)">GSTR-3B</div>
+    <div class="tab" onclick="gstTab('itc',this)">ITC Summary</div>
+  </div>
+  <div id="gst-gstr1"></div>
+  <div id="gst-gstr3b" style="display:none"></div>
+  <div id="gst-itc" style="display:none"></div>
+</div>
+
+<!-- STOCK REPORT -->
+<div class="pg" id="pg-stock_rpt">
+  <div class="card">
+    <div class="card-h"><span class="card-t">Stock Summary</span><span style="margin-left:auto;font-size:11px;color:var(--ink3)">As on 30 Jun 2026</span></div>
+    <div class="tbl-wrap"><table style="table-layout:fixed"><thead><tr><th>Item</th><th style="width:70px">Unit</th><th style="width:70px" class="num">Opening</th><th style="width:70px" class="num">Inward</th><th style="width:70px" class="num">Outward</th><th style="width:70px" class="num">Closing</th><th style="width:90px" class="amt">Rate</th><th style="width:100px" class="amt">Value</th></tr></thead><tbody id="srpt-tbody"></tbody></table></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- KEYBOARD BAR -->
+<div class="kb-bar">
+  <span class="kb-item"><span class="kbd">F1–F10</span> Navigate</span>
+  <span class="kb-item"><span class="kbd">Alt+N</span> New</span>
+  <span class="kb-item"><span class="kbd">Alt+L</span> Ledger</span>
+  <span class="kb-item"><span class="kbd">Alt+I</span> Item</span>
+  <span class="kb-item"><span class="kbd">Ctrl+S</span> Save</span>
+  <span class="kb-item"><span class="kbd">Ctrl+F</span> Find</span>
+  <span class="kb-item"><span class="kbd">Del</span> Delete row</span>
+  <span class="kb-item"><span class="kbd">Tab</span> Next field</span>
+  <span class="kb-item"><span class="kbd">Esc</span> Back</span>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--grn-t)"><i class="ti ti-circle-check" aria-hidden="true"></i><span id="status-txt">Ready</span></div>
+</div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="TOAST"></div>
+
+<!-- MODALS CONTAINER -->
+<div id="MODALS"></div>
+
+<script>
+var _ = {
+  ledgers:[
+    {id:1,name:'Ramesh Enterprises',group:'Sundry Debtors',type:'customer',gstin:'24AABCE1234F1Z5',pan:'AABCE1234F',phone:'9876543210',balance:82360,drcr:'dr',addr:'32 MG Road, Surat',state:'Gujarat',gst_type:'Regular'},
+    {id:2,name:'Patel and Sons',group:'Sundry Debtors',type:'customer',gstin:'24BBBCE5678G2Z3',pan:'BBBCE5678G',phone:'9812345678',balance:28900,drcr:'dr',addr:'14 Ring Road, Ahmedabad',state:'Gujarat',gst_type:'Regular'},
+    {id:3,name:'Kumar Retail',group:'Sundry Debtors',type:'customer',gstin:'',pan:'CCCDE9012H',phone:'9823456789',balance:47450,drcr:'dr',addr:'Shop 4, Rander Road',state:'Gujarat',gst_type:'Unregistered'},
+    {id:4,name:'Gupta Wholesalers',group:'Sundry Creditors',type:'supplier',gstin:'24DDDFE3456I3Z1',pan:'DDDFE3456I',phone:'9845612345',balance:64200,drcr:'cr',addr:'45 Industrial Estate, Vadodara',state:'Gujarat',gst_type:'Regular'},
+    {id:5,name:'National Suppliers',group:'Sundry Creditors',type:'supplier',gstin:'24EEEGG7890J4Z2',pan:'EEEGG7890J',phone:'9867891234',balance:18700,drcr:'cr',addr:'12 GIDC, Ankleshwar',state:'Gujarat',gst_type:'Regular'},
+    {id:6,name:'Sales Account',group:'Sales Accounts',type:'income',gstin:'',pan:'',phone:'',balance:842500,drcr:'cr',addr:'',state:'',gst_type:''},
+    {id:7,name:'Purchase Account',group:'Purchase Accounts',type:'expense',gstin:'',pan:'',phone:'',balance:524200,drcr:'dr',addr:'',state:'',gst_type:''},
+    {id:8,name:'Cash in Hand',group:'Cash-in-Hand',type:'bank',gstin:'',pan:'',phone:'',balance:124000,drcr:'dr',addr:'',state:'',gst_type:''},
+    {id:9,name:'HDFC Bank AC',group:'Bank Accounts',type:'bank',gstin:'',pan:'',phone:'',balance:230800,drcr:'dr',addr:'',state:'',gst_type:''},
+    {id:10,name:'Capital Account',group:'Capital Account',type:'capital',gstin:'',pan:'',phone:'',balance:608000,drcr:'cr',addr:'',state:'',gst_type:''},
+    {id:11,name:'Output GST',group:'Duties and Taxes',type:'liability',gstin:'',pan:'',phone:'',balance:28940,drcr:'cr',addr:'',state:'',gst_type:''},
+    {id:12,name:'Input GST',group:'Duties and Taxes',type:'asset',gstin:'',pan:'',phone:'',balance:14120,drcr:'dr',addr:'',state:'',gst_type:''},
+    {id:13,name:'Rent Expense',group:'Indirect Expenses',type:'expense',gstin:'',pan:'',phone:'',balance:36000,drcr:'dr',addr:'',state:'',gst_type:''},
+    {id:14,name:'Salary Expense',group:'Indirect Expenses',type:'expense',gstin:'',pan:'',phone:'',balance:126000,drcr:'dr',addr:'',state:'',gst_type:''},
+    {id:15,name:'Electricity',group:'Indirect Expenses',type:'expense',gstin:'',pan:'',phone:'',balance:12600,drcr:'dr',addr:'',state:'',gst_type:''},
+  ],
+  items:[
+    {id:1,name:'Surf Excel 1kg',cat:'FMCG',unit:'Pkt',opening:100,stock:12,saleRate:185,purRate:148,gst:18,hsn:'34011150',mrp:218.3},
+    {id:2,name:'Colgate Toothpaste 100g',cat:'FMCG',unit:'Pcs',opening:60,stock:24,saleRate:75,purRate:58,gst:12,hsn:'33061011',mrp:84},
+    {id:3,name:'Basmati Rice 25kg',cat:'Grocery',unit:'Bag',opening:50,stock:8,saleRate:1850,purRate:1520,gst:5,hsn:'10063020',mrp:1942.5},
+    {id:4,name:'Sunflower Oil 1Ltr',cat:'Grocery',unit:'Ltr',opening:80,stock:45,saleRate:145,purRate:118,gst:5,hsn:'15121110',mrp:152.25},
+    {id:5,name:'Tata Salt 1kg',cat:'Grocery',unit:'Pkt',opening:120,stock:87,saleRate:28,purRate:21,gst:0,hsn:'25010010',mrp:28},
+    {id:6,name:'Dettol Soap 75g',cat:'Personal Care',unit:'Pcs',opening:200,stock:134,saleRate:42,purRate:32,gst:18,hsn:'34011911',mrp:49.56},
+    {id:7,name:'Good Knight Coil',cat:'Household',unit:'Box',opening:80,stock:55,saleRate:65,purRate:48,gst:12,hsn:'38089190',mrp:72.8},
+    {id:8,name:'Britannia Biscuit 200g',cat:'FMCG',unit:'Pcs',opening:150,stock:90,saleRate:22,purRate:16,gst:12,hsn:'19053100',mrp:24.64},
+  ],
+  vouchers:{
+    sales:[
+      {id:'SI-026',date:'2026-06-27',party:'Ramesh Enterprises',lines:[{item:'Surf Excel 1kg',qty:50,rate:185,disc:0,gst:18},{item:'Dettol Soap 75g',qty:100,rate:42,disc:2,gst:18}],taxable:13366,gstAmt:2406,total:15772,pay:'credit',status:'paid',narration:'Regular monthly supply'},
+      {id:'SI-025',date:'2026-06-25',party:'Patel and Sons',lines:[{item:'Basmati Rice 25kg',qty:10,rate:1850,disc:0,gst:5}],taxable:18500,gstAmt:925,total:19425,pay:'cash',status:'paid',narration:''},
+      {id:'SI-024',date:'2026-06-22',party:'Kumar Retail',lines:[{item:'Sunflower Oil 1Ltr',qty:40,rate:145,disc:0,gst:5},{item:'Tata Salt 1kg',qty:50,rate:28,disc:0,gst:0}],taxable:7200,gstAmt:290,total:7490,pay:'credit',status:'pending',narration:''},
+      {id:'SI-023',date:'2026-06-18',party:'Ramesh Enterprises',lines:[{item:'Colgate Toothpaste 100g',qty:60,rate:75,disc:5,gst:12}],taxable:4275,gstAmt:513,total:4788,pay:'bank',status:'paid',narration:''},
+    ],
+    purchase:[
+      {id:'PB-041',date:'2026-06-26',party:'Gupta Wholesalers',lines:[{item:'Surf Excel 1kg',qty:200,rate:148,disc:0,gst:18},{item:'Dettol Soap 75g',qty:300,rate:32,disc:0,gst:18}],taxable:39200,gstAmt:7056,total:46256,pay:'credit',status:'received',narration:'Monthly stock replenishment'},
+      {id:'PB-040',date:'2026-06-24',party:'National Suppliers',lines:[{item:'Basmati Rice 25kg',qty:20,rate:1520,disc:0,gst:5}],taxable:30400,gstAmt:1520,total:31920,pay:'credit',status:'due',narration:''},
+    ],
+    receipt:[
+      {id:'RC-012',date:'2026-06-27',party:'Cash in Hand',lines:[],ledger:'Ramesh Enterprises',amount:15772,narration:'Payment received SI-026',pay:'cash',status:'posted'},
+      {id:'RC-011',date:'2026-06-25',party:'Cash in Hand',lines:[],ledger:'Patel and Sons',amount:19425,narration:'Cash payment',pay:'cash',status:'posted'},
+    ],
+    payment:[
+      {id:'PY-008',date:'2026-06-26',party:'Cash in Hand',lines:[],ledger:'Gupta Wholesalers',amount:46256,narration:'Against PB-041',pay:'bank',status:'posted'},
+    ],
+    journal:[
+      {id:'JV-003',date:'2026-06-01',party:'',lines:[{ledger:'Rent Expense',dr:12000,cr:0},{ledger:'Cash in Hand',dr:0,cr:12000}],total:12000,narration:'June rent paid',status:'posted'},
+    ],
+    contra:[
+      {id:'CB-002',date:'2026-06-15',party:'',lines:[{ledger:'HDFC Bank AC',dr:50000,cr:0},{ledger:'Cash in Hand',dr:0,cr:50000}],total:50000,narration:'Cash deposit to bank',status:'posted'},
+    ],
+  },
+  groups:[
+    {name:'Sundry Debtors',nature:'Assets',editable:false},
+    {name:'Sundry Creditors',nature:'Liabilities',editable:false},
+    {name:'Sales Accounts',nature:'Income',editable:false},
+    {name:'Purchase Accounts',nature:'Expenses',editable:false},
+    {name:'Direct Expenses',nature:'Expenses',editable:false},
+    {name:'Indirect Expenses',nature:'Expenses',editable:false},
+    {name:'Bank Accounts',nature:'Assets',editable:false},
+    {name:'Cash-in-Hand',nature:'Assets',editable:false},
+    {name:'Capital Account',nature:'Liabilities',editable:false},
+    {name:'Duties and Taxes',nature:'Liabilities',editable:false},
+    {name:'Fixed Assets',nature:'Assets',editable:false},
+  ],
+  customGroups:[],
+  company:{name:'Mehta Traders Pvt Ltd',gstin:'24AAACM1234A1ZA',pan:'AAACM1234A',addr:'12 Commercial Complex, Ring Road, Surat – 395002',state:'Gujarat',fy:'2025-26'}
+};
+
+var curPg='dash';
+var editVchType=null;var editVchId=null;
+
+function fmt(n){return'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtN(n){return Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtD(d){if(!d)return'—';var x=new Date(d);return x.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function status(s){
+  var map={paid:'b-grn',pending:'b-amb',due:'b-amb',received:'b-grn',posted:'b-grn',draft:'b-gray'};
+  return`<span class="badge ${map[s]||'b-gray'}">${s}</span>`;
+}
+function toast(msg,ok){
+  var t=document.getElementById('TOAST');
+  t.textContent=msg;
+  t.style.display='block';
+  t.style.borderColor=ok===false?'var(--red)':'var(--grn)';
+  t.style.color=ok===false?'var(--red-t)':'var(--grn-t)';
+  setTimeout(()=>t.style.display='none',2200);
+  document.getElementById('status-txt').textContent=msg;
+}
+function setTopActs(html){document.getElementById('TOP-ACTS').innerHTML=html}
+
+function nav(pg,el){
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  if(el)el.classList.add('act');
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  var target=document.getElementById('pg-'+pg);
+  if(target)target.classList.add('on');
+  curPg=pg;
+  var labels={dash:'Dashboard',ledger:'Ledger Master',stock:'Stock Items',groups:'Account Groups',sales:'Sales Vouchers',purchase:'Purchase Vouchers',receipt:'Receipt Vouchers',payment:'Payment Vouchers',journal:'Journal Entries',contra:'Contra Entries',daybook:'Day Book',ledgerrpt:'Ledger Report',trial:'Trial Balance',pl:'Profit and Loss',bs:'Balance Sheet',gst:'GST Returns',stock_rpt:'Stock Summary'};
+  document.getElementById('bc-cur').textContent=labels[pg]||pg;
+  setTopActs('');
+  if(['sales','purchase','receipt','payment','journal','contra'].includes(pg)){
+    renderVoucherList(pg);
+    setTopActs(`<button class="btn btn-p btn-sm" onclick="openVoucherForm('${pg}')"><i class="ti ti-plus" aria-hidden="true"></i> New (Alt+N)</button>`);
+  }
+  if(pg==='ledger'){renderLedger();setTopActs(`<button class="btn btn-p btn-sm" onclick="openLedgerForm()"><i class="ti ti-plus" aria-hidden="true"></i> New Ledger (Alt+L)</button>`);}
+  if(pg==='stock'){renderStock();populateStockCats();setTopActs(`<button class="btn btn-p btn-sm" onclick="openStockForm()"><i class="ti ti-plus" aria-hidden="true"></i> New Item (Alt+I)</button>`);}
+  if(pg==='groups'){renderGroups();}
+  if(pg==='dash'){renderDash();}
+  if(pg==='daybook'){renderDayBook();}
+  if(pg==='trial'){renderTrial();}
+  if(pg==='pl'){renderPL();}
+  if(pg==='bs'){renderBS();}
+  if(pg==='gst'){renderGST();}
+  if(pg==='stock_rpt'){renderStockRpt();}
+  if(pg==='ledgerrpt'){populateLedgerRptSelect();}
+}
+
+function renderDash(){
+  var sv=_.vouchers.sales,pv=_.vouchers.purchase;
+  var sTotal=sv.reduce((a,v)=>a+v.total,0),pTotal=pv.reduce((a,v)=>a+v.total,0);
+  document.getElementById('s-sales').textContent=fmt(sTotal);
+  document.getElementById('s-sales-cnt').textContent=sv.length+' vouchers';
+  document.getElementById('s-pur').textContent=fmt(pTotal);
+  document.getElementById('s-pur-cnt').textContent=pv.length+' vouchers';
+  var recv=_.ledgers.filter(l=>l.group==='Sundry Debtors').reduce((a,l)=>a+l.balance,0);
+  var pay=_.ledgers.filter(l=>l.group==='Sundry Creditors').reduce((a,l)=>a+l.balance,0);
+  document.getElementById('s-recv').textContent=fmt(recv);
+  document.getElementById('s-pay').textContent=fmt(pay);
+  var cash=_.ledgers.find(l=>l.name==='Cash in Hand');
+  var bank=_.ledgers.find(l=>l.name==='HDFC Bank AC');
+  document.getElementById('s-cash').textContent=fmt(cash?cash.balance:0);
+  document.getElementById('s-bank').textContent=fmt(bank?bank.balance:0);
+  var ogst=_.ledgers.find(l=>l.name==='Output GST');
+  var igst=_.ledgers.find(l=>l.name==='Input GST');
+  document.getElementById('s-gst').textContent=fmt((ogst?ogst.balance:0)-(igst?igst.balance:0));
+  document.getElementById('dash-sales').innerHTML=sv.slice(0,4).map(v=>`<tr onclick="nav('sales',document.querySelector('[data-pg=sales]'))"><td><strong>${v.id}</strong></td><td style="overflow:hidden;text-overflow:ellipsis">${v.party}</td><td>${fmtD(v.date)}</td><td class="amt">${fmt(v.total)}</td><td>${status(v.status)}</td></tr>`).join('');
+  document.getElementById('dash-purch').innerHTML=pv.slice(0,3).map(v=>`<tr onclick="nav('purchase',document.querySelector('[data-pg=purchase]'))"><td><strong>${v.id}</strong></td><td style="overflow:hidden;text-overflow:ellipsis">${v.party}</td><td>${fmtD(v.date)}</td><td class="amt">${fmt(v.total)}</td><td>${status(v.status)}</td></tr>`).join('');
+  document.getElementById('low-stock').innerHTML=_.items.filter(i=>i.stock<20).map(i=>`<tr><td>${i.name}</td><td class="num" style="color:${i.stock<10?'var(--red-t)':'var(--amb-t)'};font-weight:600">${i.stock}</td><td class="num">${Math.floor(i.opening*0.3)||20}</td></tr>`).join('');
+}
+
+function renderLedger(){
+  var q=(document.getElementById('ledger-search')||{value:''}).value.toLowerCase();
+  var tf=(document.getElementById('ledger-type-filter')||{value:''}).value;
+  var rows=_.ledgers.filter(l=>{
+    var qm=!q||l.name.toLowerCase().includes(q)||l.phone.includes(q)||(l.gstin||'').toLowerCase().includes(q);
+    var tm=!tf||l.type===tf;
+    return qm&&tm;
+  });
+  var tmap={customer:'b-acc',supplier:'b-grn',income:'b-pur',expense:'b-red',bank:'b-gray',capital:'b-amb',liability:'b-red',asset:'b-acc'};
+  document.getElementById('ledger-tbody').innerHTML=rows.map(l=>`<tr onclick="openLedgerForm(${l.id})">
+    <td><strong>${l.name}</strong></td><td>${l.group}</td>
+    <td><span class="badge ${tmap[l.type]||'b-gray'}">${l.type}</span></td>
+    <td style="font-size:11px;color:var(--ink3)">${l.gstin||'—'}</td><td>${l.phone||'—'}</td>
+    <td class="amt" style="color:${l.drcr==='dr'?'var(--acc)':'var(--red-t)'}"><strong>${fmtN(l.balance)}</strong> <span style="font-size:10px;color:var(--ink3)">${l.drcr.toUpperCase()}</span></td>
+    <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openLedgerForm(${l.id})"><i class="ti ti-edit" aria-hidden="true"></i></button></td>
+  </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--ink3)">No ledgers found</td></tr>';
+}
+
+function renderStock(){
+  var q=(document.getElementById('stock-search')||{value:''}).value.toLowerCase();
+  var cf=(document.getElementById('stock-cat-filter')||{value:''}).value;
+  var rows=_.items.filter(i=>(!q||i.name.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q))&&(!cf||i.cat===cf));
+  document.getElementById('stock-tbody').innerHTML=rows.map(i=>`<tr onclick="openStockForm(${i.id})">
+    <td><strong>${i.name}</strong></td><td>${i.cat}</td><td>${i.unit}</td>
+    <td class="num">${i.opening}</td>
+    <td class="num" style="color:${i.stock<20?'var(--red-t)':'var(--grn-t)'};font-weight:600">${i.stock}</td>
+    <td class="amt">${fmtN(i.saleRate)}</td><td class="amt">${fmtN(i.purRate)}</td>
+    <td class="num"><span class="badge b-amb">${i.gst}%</span></td>
+    <td style="font-size:11px;color:var(--ink3)">${i.hsn||'—'}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openStockForm(${i.id})"><i class="ti ti-edit" aria-hidden="true"></i></button></td>
+  </tr>`).join('')||'<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--ink3)">No items found</td></tr>';
+}
+
+function populateStockCats(){
+  var cats=[...new Set(_.items.map(i=>i.cat))];
+  var el=document.getElementById('stock-cat-filter');
+  if(!el)return;
+  var cur=el.value;
+  el.innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option ${c===cur?'selected':''}>${c}</option>`).join('');
+}
+
+function renderGroups(){
+  document.getElementById('default-groups-tbl').innerHTML=_.groups.map(g=>`<tr><td>${g.name}</td><td><span class="badge b-gray">${g.nature}</span></td><td class="num">${_.ledgers.filter(l=>l.group===g.name).length}</td></tr>`).join('');
+  document.getElementById('custom-groups-tbl').innerHTML=_.customGroups.length?_.customGroups.map(g=>`<tr><td>${g.name}</td><td>${g.under}</td><td><button class="btn btn-ghost btn-sm"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center;padding:30px;color:var(--ink3)">No custom groups yet</td></tr>';
+}
+
+function renderVoucherList(type){
+  var vlist=_.vouchers[type]||[];
+  var isSalesOrPurch=type==='sales'||type==='purchase';
+  var partyLabel=type==='sales'?'Customer':type==='purchase'?'Supplier':'Party';
+  var header=isSalesOrPurch
+    ?`<tr><th style="width:80px">No</th><th style="width:80px">Date</th><th>${partyLabel}</th><th class="num" style="width:60px">Items</th><th class="amt" style="width:90px">Taxable</th><th class="amt" style="width:80px">GST</th><th class="amt" style="width:95px">Total</th><th style="width:70px">Pay Mode</th><th style="width:70px">Status</th><th style="width:50px"></th></tr>`
+    :`<tr><th style="width:80px">No</th><th style="width:80px">Date</th><th>Ledger / Details</th><th class="amt" style="width:100px">Amount</th><th style="width:80px">Mode</th><th style="width:70px">Status</th><th style="width:50px"></th></tr>`;
+  var rows=isSalesOrPurch
+    ?vlist.map(v=>`<tr onclick="openVoucherForm('${type}','${v.id}')"><td><strong>${v.id}</strong></td><td>${fmtD(v.date)}</td><td>${v.party}</td><td class="num">${(v.lines||[]).length}</td><td class="amt">${fmtN(v.taxable)}</td><td class="amt">${fmtN(v.gstAmt)}</td><td class="amt"><strong>${fmtN(v.total)}</strong></td><td><span class="badge b-gray">${v.pay}</span></td><td>${status(v.status)}</td><td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteVch('${type}','${v.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>`)
+    :vlist.map(v=>`<tr onclick="openVoucherForm('${type}','${v.id}')"><td><strong>${v.id}</strong></td><td>${fmtD(v.date)}</td><td>${v.narration||'—'}</td><td class="amt"><strong>${fmtN(v.total||v.amount)}</strong></td><td><span class="badge b-gray">${v.pay||'—'}</span></td><td>${status(v.status)}</td><td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteVch('${type}','${v.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>`);
+  document.getElementById('vlist-'+type).innerHTML=`<div style="display:flex;gap:8px;margin-bottom:14px;align-items:center"><div style="position:relative;flex:1;max-width:260px"><i class="ti ti-search" aria-hidden="true" style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px"></i><input style="padding-left:30px" placeholder="Search…" oninput="renderVoucherList('${type}')"></div><button class="btn btn-p btn-sm" onclick="openVoucherForm('${type}')"><i class="ti ti-plus" aria-hidden="true"></i> New ${type.charAt(0).toUpperCase()+type.slice(1)} (Alt+N)</button></div><div class="card"><div class="tbl-wrap"><table style="table-layout:fixed"><thead>${header}</thead><tbody>${rows.join('')||'<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--ink3)">No vouchers yet. Press Alt+N to create.</td></tr>'}</tbody></table></div></div>`;
+}
+
+function deleteVch(type,id){
+  if(!confirm('Delete this voucher?'))return;
+  _.vouchers[type]=_.vouchers[type].filter(v=>v.id!==id);
+  renderVoucherList(type);toast('Voucher deleted');
+}
+
+function renderDayBook(){
+  var dt=document.getElementById('daybook-date');
+  if(!dt.value)dt.value='2026-06-27';
+  var sel=document.getElementById('daybook-type').value.toLowerCase();
+  var rows=[];
+  Object.entries(_.vouchers).forEach(([type,vs])=>{
+    if(sel&&type!==sel)return;
+    vs.forEach(v=>{
+      if(v.date===dt.value||!v.date){
+        var dr=0,cr=0;
+        if(type==='sales'){dr=v.total;cr=0;}
+        else if(type==='purchase'){dr=0;cr=v.total;}
+        else if(type==='receipt'){dr=v.amount;cr=0;}
+        else if(type==='payment'){dr=0;cr=v.amount;}
+        else{dr=v.total;cr=v.total;}
+        rows.push({date:v.date,type,id:v.id,label:v.party||v.narration||'—',dr,cr});
+      }
+    });
+  });
+  document.getElementById('daybook-tbody').innerHTML=rows.map(r=>`<tr><td>${fmtD(r.date)}</td><td><span class="badge b-acc">${r.type}</span></td><td>${r.id}</td><td>${r.label}</td><td class="amt">${r.dr?fmtN(r.dr):'—'}</td><td class="amt">${r.cr?fmtN(r.cr):'—'}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--ink3)">No entries for this date</td></tr>';
+}
+
+function exportDayBook(){toast('Day Book exported (CSV)')}
+
+function populateLedgerRptSelect(){
+  var sel=document.getElementById('lrpt-ledger');
+  sel.innerHTML='<option value="">Select Ledger…</option>'+_.ledgers.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+  document.getElementById('lrpt-from').value='2026-04-01';
+  document.getElementById('lrpt-to').value='2026-06-30';
+}
+
+function renderLedgerRpt(){
+  var lid=document.getElementById('lrpt-ledger').value;
+  var l=_.ledgers.find(x=>x.id==lid);
+  var card=document.getElementById('lrpt-card');
+  if(!l){card.innerHTML='<div class="card-body" style="color:var(--ink3);text-align:center;padding:40px">Select a ledger to view transactions</div>';return;}
+  var allVch=[];
+  Object.entries(_.vouchers).forEach(([type,vs])=>{
+    vs.forEach(v=>{
+      if(v.party===l.name||(v.lines&&v.lines.some&&v.lines.some(li=>li.ledger===l.name))){
+        allVch.push({date:v.date,type,id:v.id,desc:v.narration||v.party||'',amount:v.total||v.amount||0});
+      }
+    });
+  });
+  card.innerHTML=`<div class="card-h"><span class="card-t">${l.name}</span><span style="margin-left:auto;font-size:11px;color:var(--ink3)">Balance: ${fmtN(l.balance)} ${l.drcr.toUpperCase()}</span></div><div class="tbl-wrap"><table style="table-layout:fixed"><thead><tr><th style="width:90px">Date</th><th style="width:80px">Type</th><th style="width:80px">No</th><th>Description</th><th class="amt" style="width:100px">Amount</th></tr></thead><tbody>${allVch.map(v=>`<tr><td>${fmtD(v.date)}</td><td><span class="badge b-acc">${v.type}</span></td><td>${v.id}</td><td>${v.desc}</td><td class="amt">${fmt(v.amount)}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--ink3)">No transactions found</td></tr>'}</tbody></table></div>`;
+}
+
+function renderTrial(){
+  var rows=_.ledgers.map(l=>`<tr><td>${l.name}</td><td class="amt">${l.drcr==='dr'?fmtN(l.balance):'—'}</td><td class="amt">${l.drcr==='cr'?fmtN(l.balance):'—'}</td></tr>`);
+  var totDr=_.ledgers.filter(l=>l.drcr==='dr').reduce((a,l)=>a+l.balance,0);
+  var totCr=_.ledgers.filter(l=>l.drcr==='cr').reduce((a,l)=>a+l.balance,0);
+  rows.push(`<tr style="background:var(--c2);font-weight:700;border-top:1px solid var(--line2)"><td>Total</td><td class="amt">${fmtN(totDr)}</td><td class="amt">${fmtN(totCr)}</td></tr>`);
+  document.getElementById('trial-tbody').innerHTML=rows.join('');
+}
+
+function renderPL(){
+  var incGroups=['Sales Accounts'];
+  var expGroups=['Purchase Accounts','Direct Expenses','Indirect Expenses'];
+  var income=_.ledgers.filter(l=>incGroups.includes(l.group));
+  var expense=_.ledgers.filter(l=>expGroups.includes(l.group));
+  var totInc=income.reduce((a,l)=>a+l.balance,0);
+  var totExp=expense.reduce((a,l)=>a+l.balance,0);
+  var net=totInc-totExp;
+  document.getElementById('pl-income').innerHTML=income.map(l=>`<div class="rpt-line rpt-indent"><span>${l.name}</span><span class="amt">${fmtN(l.balance)}</span></div>`).join('')+`<div class="rpt-line rpt-total"><span>Total Income</span><span class="amt" style="color:var(--grn-t)">${fmtN(totInc)}</span></div>`;
+  document.getElementById('pl-exp').innerHTML=expense.map(l=>`<div class="rpt-line rpt-indent"><span>${l.name}</span><span class="amt">${fmtN(l.balance)}</span></div>`).join('')+`<div class="rpt-line rpt-total"><span>Total Expenses</span><span class="amt" style="color:var(--red-t)">${fmtN(totExp)}</span></div>`;
+  document.getElementById('pl-net').innerHTML=`<span style="color:${net>=0?'var(--grn-t)':'var(--red-t)'}">${fmt(Math.abs(net))} ${net>=0?'Profit':'Loss'}</span>`;
+}
+
+function renderBS(){
+  var assets=_.ledgers.filter(l=>['Sundry Debtors','Bank Accounts','Cash-in-Hand','Fixed Assets'].includes(l.group));
+  var liab=_.ledgers.filter(l=>['Sundry Creditors','Capital Account','Duties and Taxes'].includes(l.group));
+  var totA=assets.reduce((a,l)=>a+l.balance,0);
+  var totL=liab.reduce((a,l)=>a+l.balance,0);
+  document.getElementById('bs-assets').innerHTML=assets.map(l=>`<div class="rpt-line rpt-indent"><span>${l.name}</span><span class="amt">${fmtN(l.balance)}</span></div>`).join('')+`<div class="rpt-line rpt-total"><span>Total Assets</span><span class="amt">${fmtN(totA)}</span></div>`;
+  document.getElementById('bs-liab').innerHTML=liab.map(l=>`<div class="rpt-line rpt-indent"><span>${l.name}</span><span class="amt">${fmtN(l.balance)}</span></div>`).join('')+`<div class="rpt-line rpt-total"><span>Total Liabilities</span><span class="amt">${fmtN(totL)}</span></div>`;
+}
+
+function renderGST(){
+  var rates=[0,5,12,18,28];
+  var sl=_.vouchers.sales;
+  var pl=_.vouchers.purchase;
+  var slabs=rates.map(r=>{
+    var taxable=sl.reduce((a,v)=>{
+      return a+(v.lines||[]).filter(l=>l.gst===r).reduce((b,l)=>{var t=l.qty*l.rate*(1-l.disc/100);return b+t;},0);
+    },0);
+    var gst=taxable*r/100;
+    return{rate:r,taxable,cgst:gst/2,sgst:gst/2,igst:0,total:gst};
+  }).filter(s=>s.taxable>0);
+  var itcSlabs=rates.map(r=>{
+    var taxable=pl.reduce((a,v)=>{
+      return a+(v.lines||[]).filter(l=>l.gst===r).reduce((b,l)=>{var t=l.qty*l.rate*(1-l.disc/100);return b+t;},0);
+    },0);
+    var gst=taxable*r/100;
+    return{rate:r,taxable,itc:gst};
+  }).filter(s=>s.taxable>0);
+  var totalOut=slabs.reduce((a,s)=>a+s.total,0);
+  var totalItc=itcSlabs.reduce((a,s)=>a+s.itc,0);
+  document.getElementById('gst-gstr1').innerHTML=`<div class="card"><div class="card-h"><span class="card-t">GSTR-1 — Outward Supplies (Jun 2026)</span><button class="btn btn-sm" onclick="toast('GSTR-1 exported')"><i class="ti ti-download" aria-hidden="true"></i> Export JSON</button></div><div class="tbl-wrap"><table style="table-layout:fixed"><thead><tr><th style="width:70px">GST Rate</th><th class="amt">Taxable Amt</th><th class="amt">CGST</th><th class="amt">SGST</th><th class="amt">IGST</th><th class="amt">Total Tax</th></tr></thead><tbody>${slabs.map(s=>`<tr><td><span class="badge b-amb">${s.rate}%</span></td><td class="amt">${fmtN(s.taxable)}</td><td class="amt">${fmtN(s.cgst)}</td><td class="amt">${fmtN(s.sgst)}</td><td class="amt">—</td><td class="amt">${fmtN(s.total)}</td></tr>`).join('')}</tbody><tfoot><tr style="background:var(--c2);font-weight:700"><td>Total</td><td class="amt">${fmtN(slabs.reduce((a,s)=>a+s.taxable,0))}</td><td class="amt">${fmtN(slabs.reduce((a,s)=>a+s.cgst,0))}</td><td class="amt">${fmtN(slabs.reduce((a,s)=>a+s.sgst,0))}</td><td class="amt">—</td><td class="amt">${fmtN(totalOut)}</td></tr></tfoot></table></div></div>`;
+  document.getElementById('gst-gstr3b').innerHTML=`<div class="card"><div class="card-h"><span class="card-t">GSTR-3B Summary</span></div><div class="card-body"><div class="rpt-line"><span>Output Tax (Sales)</span><span class="amt" style="color:var(--red-t)">${fmt(totalOut)}</span></div><div class="rpt-line"><span>Input Tax Credit (ITC)</span><span class="amt" style="color:var(--grn-t)">${fmt(totalItc)}</span></div><div class="rpt-line rpt-bold" style="font-size:14px"><span>Net GST Payable</span><span class="amt" style="color:var(--amb-t)">${fmt(Math.max(0,totalOut-totalItc))}</span></div></div></div>`;
+  document.getElementById('gst-itc').innerHTML=`<div class="card"><div class="card-h"><span class="card-t">Input Tax Credit (ITC) — Purchases</span></div><div class="tbl-wrap"><table style="table-layout:fixed"><thead><tr><th>GST Rate</th><th class="amt">Taxable</th><th class="amt">ITC Available</th></tr></thead><tbody>${itcSlabs.map(s=>`<tr><td><span class="badge b-acc">${s.rate}%</span></td><td class="amt">${fmtN(s.taxable)}</td><td class="amt">${fmtN(s.itc)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function gstTab(t,el){
+  ['gstr1','gstr3b','itc'].forEach(x=>document.getElementById('gst-'+x).style.display='none');
+  document.querySelectorAll('#pg-gst .tab').forEach(tb=>tb.classList.remove('on'));
+  document.getElementById('gst-'+t).style.display='';
+  el.classList.add('on');
+}
+
+function renderStockRpt(){
+  var inward={};
+  _.vouchers.purchase.forEach(v=>(v.lines||[]).forEach(l=>{inward[l.item]=(inward[l.item]||0)+l.qty;}));
+  var outward={};
+  _.vouchers.sales.forEach(v=>(v.lines||[]).forEach(l=>{outward[l.item]=(outward[l.item]||0)+l.qty;}));
+  document.getElementById('srpt-tbody').innerHTML=_.items.map(i=>`<tr><td><strong>${i.name}</strong></td><td>${i.unit}</td><td class="num">${i.opening}</td><td class="num">${inward[i.name]||0}</td><td class="num">${outward[i.name]||0}</td><td class="num" style="color:${i.stock<20?'var(--red-t)':'var(--grn-t)'};font-weight:700">${i.stock}</td><td class="amt">${fmtN(i.saleRate)}</td><td class="amt"><strong>${fmtN(i.stock*i.saleRate)}</strong></td></tr>`).join('');
+}
+
+/* ======== LEDGER FORM ======== */
+function openLedgerForm(id){
+  var l=id?_.ledgers.find(x=>x.id==id):null;
+  var isNew=!l;
+  var allGroups=[..._.groups.map(g=>g.name),..._.customGroups.map(g=>g.name)];
+  var html=`<div class="modal-h"><span class="modal-t">${isNew?'New Ledger Master':'Edit Ledger — '+l.name}</span><button class="btn btn-ghost btn-sm" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body">
+  <div class="tabs"><div class="tab on" onclick="mTab('lt-basic',this)">Basic Info</div><div class="tab" onclick="mTab('lt-gst',this)">GST and Tax</div><div class="tab" onclick="mTab('lt-addr',this)">Address</div><div class="tab" onclick="mTab('lt-open',this)">Opening Balance</div></div>
+  <div id="lt-basic">
+    <div class="form-row">
+      <div class="fg"><label>Ledger Name <span class="req">*</span></label><input id="lf-name" value="${l?l.name:''}" placeholder="e.g. Ramesh Enterprises" autofocus></div>
+      <div class="fg w140"><label>Ledger Type <span class="req">*</span></label><select id="lf-type" onchange="lAutoGroup()"><option value="">Select…</option><option value="customer" ${l&&l.type==='customer'?'selected':''}>Customer</option><option value="supplier" ${l&&l.type==='supplier'?'selected':''}>Supplier</option><option value="income" ${l&&l.type==='income'?'selected':''}>Income A/c</option><option value="expense" ${l&&l.type==='expense'?'selected':''}>Expense A/c</option><option value="bank" ${l&&l.type==='bank'?'selected':''}>Bank/Cash</option><option value="capital" ${l&&l.type==='capital'?'selected':''}>Capital</option><option value="liability" ${l&&l.type==='liability'?'selected':''}>Liability</option><option value="asset" ${l&&l.type==='asset'?'selected':''}>Asset</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Under Group <span class="req">*</span></label><select id="lf-group">${allGroups.map(g=>`<option ${l&&l.group===g?'selected':''}>${g}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Contact Person</label><input id="lf-contact" value="${l&&l.contact||''}" placeholder="Name"></div>
+      <div class="fg w160"><label>Phone</label><input id="lf-phone" value="${l?l.phone:''}" placeholder="10-digit"></div>
+      <div class="fg"><label>Email</label><input id="lf-email" value="${l&&l.email||''}" placeholder="email@example.com"></div>
+    </div>
+  </div>
+  <div id="lt-gst" style="display:none">
+    <div class="form-row">
+      <div class="fg"><label>GSTIN</label><input id="lf-gstin" value="${l?l.gstin:''}" placeholder="22AAAAA0000A1Z5" maxlength="15"></div>
+      <div class="fg w140"><label>PAN</label><input id="lf-pan" value="${l?l.pan:''}" placeholder="AAAAA0000A" maxlength="10"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg w200"><label>GST Registration Type</label><select id="lf-gst-type"><option ${l&&l.gst_type==='Regular'?'selected':''}>Regular</option><option ${l&&l.gst_type==='Composition'?'selected':''}>Composition</option><option ${l&&l.gst_type==='Unregistered'?'selected':''}>Unregistered</option><option ${l&&l.gst_type==='Consumer'?'selected':''}>Consumer</option></select></div>
+      <div class="fg w160"><label>State</label><select id="lf-state"><option ${l&&l.state==='Gujarat'?'selected':''}>Gujarat</option><option>Maharashtra</option><option>Rajasthan</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option></select></div>
+      <div class="fg w120"><label>State Code</label><input id="lf-stcode" value="${l&&l.stcode||'24'}" placeholder="24"></div>
+    </div>
+  </div>
+  <div id="lt-addr" style="display:none">
+    <div class="form-row"><div class="fg"><label>Address Line 1</label><input id="lf-a1" value="${l&&l.addr||''}" placeholder="Shop no / Building, Road"></div></div>
+    <div class="form-row"><div class="fg"><label>Address Line 2</label><input id="lf-a2" value="${l&&l.addr2||''}" placeholder="Area, Landmark"></div></div>
+    <div class="form-row">
+      <div class="fg"><label>City</label><input id="lf-city" value="${l&&l.city||''}" placeholder="City"></div>
+      <div class="fg w120"><label>PIN Code</label><input id="lf-pin" value="${l&&l.pin||''}" placeholder="395001"></div>
+    </div>
+  </div>
+  <div id="lt-open" style="display:none">
+    <div class="form-row">
+      <div class="fg w200"><label>Opening Balance</label><input type="number" id="lf-opening" value="${l?l.balance:''}" placeholder="0.00"></div>
+      <div class="fg w120"><label>Dr / Cr</label><select id="lf-drcr"><option value="dr" ${!l||l.drcr==='dr'?'selected':''}>Debit (Dr)</option><option value="cr" ${l&&l.drcr==='cr'?'selected':''}>Credit (Cr)</option></select></div>
+    </div>
+    <div class="hint">For customers and assets, Dr is positive. For suppliers, liabilities and capital, Cr is positive.</div>
+  </div>
+  </div>
+  <div class="modal-foot">
+    ${!isNew?`<button class="btn btn-red btn-sm" onclick="deleteLedger(${l.id})"><i class="ti ti-trash" aria-hidden="true"></i> Delete</button>`:''}
+    <button class="btn" onclick="closeModal()">Cancel (Esc)</button>
+    <button class="btn btn-p" onclick="saveLedger(${l?l.id:'null'})"><i class="ti ti-check" aria-hidden="true"></i> Save (Ctrl+S)</button>
+  </div>`;
+  openModal(html);
+  setTimeout(()=>{var el=document.getElementById('lf-name');if(el)el.focus();},60);
+}
+
+function lAutoGroup(){
+  var t=document.getElementById('lf-type').value;
+  var map={customer:'Sundry Debtors',supplier:'Sundry Creditors',income:'Sales Accounts',expense:'Indirect Expenses',bank:'Bank Accounts',capital:'Capital Account',liability:'Duties and Taxes',asset:'Fixed Assets'};
+  var g=document.getElementById('lf-group');
+  if(g&&map[t]){
+    for(var i=0;i<g.options.length;i++){if(g.options[i].value===map[t]||g.options[i].text===map[t]){g.selectedIndex=i;break;}}
+  }
+}
+
+function saveLedger(id){
+  var name=(document.getElementById('lf-name').value||'').trim();
+  var type=document.getElementById('lf-type').value;
+  if(!name){toast('Ledger name is required',false);document.getElementById('lf-name').focus();return;}
+  if(!type){toast('Select ledger type',false);return;}
+  var data={name,type,group:document.getElementById('lf-group').value,phone:document.getElementById('lf-phone').value,gstin:document.getElementById('lf-gstin')?document.getElementById('lf-gstin').value:'',pan:document.getElementById('lf-pan')?document.getElementById('lf-pan').value:'',gst_type:(document.getElementById('lf-gst-type')||{}).value,state:(document.getElementById('lf-state')||{}).value||'Gujarat',addr:(document.getElementById('lf-a1')||{}).value||'',addr2:(document.getElementById('lf-a2')||{}).value||'',city:(document.getElementById('lf-city')||{}).value||'',pin:(document.getElementById('lf-pin')||{}).value||'',balance:parseFloat(document.getElementById('lf-opening').value)||0,drcr:document.getElementById('lf-drcr').value};
+  if(id){Object.assign(_.ledgers.find(l=>l.id===id),data);}
+  else{_.ledgers.push({id:Date.now(),...data});}
+  closeModal();renderLedger();toast('Ledger saved — '+name);
+}
+function deleteLedger(id){
+  if(!confirm('Delete this ledger?'))return;
+  _.ledgers=_.ledgers.filter(l=>l.id!==id);
+  closeModal();renderLedger();toast('Ledger deleted');
+}
+
+/* ======== STOCK FORM ======== */
+function openStockForm(id){
+  var i=id?_.items.find(x=>x.id==id):null;
+  var isNew=!i;
+  var html=`<div class="modal-h"><span class="modal-t">${isNew?'New Stock Item':'Edit Item — '+i.name}</span><button class="btn btn-ghost btn-sm" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body">
+  <div class="form-row">
+    <div class="fg"><label>Item Name <span class="req">*</span></label><input id="if-name" value="${i?i.name:''}" placeholder="e.g. Surf Excel 1kg" autofocus></div>
+    <div class="fg w140"><label>Category</label><input id="if-cat" value="${i?i.cat:''}" placeholder="FMCG, Grocery…"></div>
+  </div>
+  <div class="form-row">
+    <div class="fg w100"><label>Unit <span class="req">*</span></label><select id="if-unit"><option ${i&&i.unit==='Pcs'?'selected':''}>Pcs</option><option ${i&&i.unit==='Kg'?'selected':''}>Kg</option><option ${i&&i.unit==='Gm'?'selected':''}>Gm</option><option ${i&&i.unit==='Ltr'?'selected':''}>Ltr</option><option ${i&&i.unit==='Box'?'selected':''}>Box</option><option ${i&&i.unit==='Pkt'?'selected':''}>Pkt</option><option ${i&&i.unit==='Bag'?'selected':''}>Bag</option><option ${i&&i.unit==='Set'?'selected':''}>Set</option><option ${i&&i.unit==='Mtr'?'selected':''}>Mtr</option></select></div>
+    <div class="fg w120"><label>Opening Stock</label><input type="number" id="if-opening" value="${i?i.opening:0}" min="0"></div>
+    <div class="fg w120"><label>Current Stock</label><input type="number" id="if-stock" value="${i?i.stock:0}" min="0"></div>
+    <div class="fg w120"><label>Reorder Level</label><input type="number" id="if-reorder" value="${i&&i.reorder?i.reorder:Math.floor((i?i.opening:0)*0.3)}" min="0"></div>
+  </div>
+  <div class="form-row">
+    <div class="fg"><label>Sale Rate (₹) <span class="req">*</span></label><input type="number" id="if-sale" value="${i?i.saleRate:''}" step="0.01" oninput="calcMRP()"></div>
+    <div class="fg"><label>Purchase Rate (₹) <span class="req">*</span></label><input type="number" id="if-pur" value="${i?i.purRate:''}" step="0.01" oninput="calcMRP()"></div>
+    <div class="fg w120"><label>Margin %</label><input id="if-margin" readonly value="${i?((i.saleRate-i.purRate)/i.purRate*100).toFixed(1):''}" placeholder="Auto"></div>
+  </div>
+  <div class="form-row">
+    <div class="fg w120"><label>GST Rate (%)</label><select id="if-gst" onchange="calcMRP()"><option value="0" ${i&&i.gst===0?'selected':''}>0%</option><option value="5" ${i&&i.gst===5?'selected':''}>5%</option><option value="12" ${i&&i.gst===12?'selected':''}>12%</option><option value="18" ${i&&i.gst===18?'selected':''}>18%</option><option value="28" ${i&&i.gst===28?'selected':''}>28%</option></select></div>
+    <div class="fg w140"><label>HSN Code</label><input id="if-hsn" value="${i?i.hsn:''}" placeholder="e.g. 34011150"></div>
+    <div class="fg w140"><label>MRP (₹)</label><input type="number" id="if-mrp" value="${i?i.mrp:''}" step="0.01" readonly placeholder="Auto-calc"></div>
+  </div>
+  <div class="form-row">
+    <div class="fg"><label>Description</label><textarea id="if-desc" rows="2" placeholder="Optional item description">${i&&i.desc||''}</textarea></div>
+  </div>
+  </div>
+  <div class="modal-foot">
+    ${!isNew?`<button class="btn btn-red btn-sm" onclick="deleteItem(${i.id})"><i class="ti ti-trash" aria-hidden="true"></i> Delete</button>`:''}
+    <button class="btn" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-p" onclick="saveItem(${i?i.id:'null'})"><i class="ti ti-check" aria-hidden="true"></i> Save (Ctrl+S)</button>
+  </div>`;
+  openModal(html);
+  setTimeout(()=>{var el=document.getElementById('if-name');if(el)el.focus();},60);
+}
+
+function calcMRP(){
+  var s=parseFloat(document.getElementById('if-sale').value)||0;
+  var p=parseFloat(document.getElementById('if-pur').value)||0;
+  var g=parseInt(document.getElementById('if-gst').value)||0;
+  var mrpEl=document.getElementById('if-mrp');
+  var mEl=document.getElementById('if-margin');
+  if(mrpEl&&s)mrpEl.value=(s*(1+g/100)).toFixed(2);
+  if(mEl&&s&&p)mEl.value=((s-p)/p*100).toFixed(1);
+}
+
+function saveItem(id){
+  var name=(document.getElementById('if-name').value||'').trim();
+  if(!name){toast('Item name is required',false);return;}
+  var data={name,cat:document.getElementById('if-cat').value||'General',unit:document.getElementById('if-unit').value,opening:parseInt(document.getElementById('if-opening').value)||0,stock:parseInt(document.getElementById('if-stock').value)||0,reorder:parseInt(document.getElementById('if-reorder').value)||0,saleRate:parseFloat(document.getElementById('if-sale').value)||0,purRate:parseFloat(document.getElementById('if-pur').value)||0,gst:parseInt(document.getElementById('if-gst').value)||0,hsn:document.getElementById('if-hsn').value,mrp:parseFloat(document.getElementById('if-mrp').value)||0,desc:document.getElementById('if-desc').value};
+  if(id){Object.assign(_.items.find(i=>i.id===id),data);}
+  else{_.items.push({id:Date.now(),...data});}
+  closeModal();renderStock();populateStockCats();toast('Item saved — '+name);
+}
+function deleteItem(id){
+  if(!confirm('Delete this item?'))return;
+  _.items=_.items.filter(i=>i.id!==id);
+  closeModal();renderStock();toast('Item deleted');
+}
+
+/* ======== VOUCHER FORM ======== */
+var vchRowCount=0;
+function nextVchId(type){
+  var prefix={sales:'SI-',purchase:'PB-',receipt:'RC-',payment:'PY-',journal:'JV-',contra:'CB-'};
+  var n=(_.vouchers[type]||[]).length+1;
+  return (prefix[type]||'VH-')+String(n+20).padStart(3,'0');
+}
+
+function openVoucherForm(type,id){
+  editVchType=type;editVchId=id||null;
+  var v=id?(_.vouchers[type]||[]).find(x=>x.id===id):null;
+  var isNew=!v;
+  var typeLab={sales:'Sales',purchase:'Purchase',receipt:'Receipt',payment:'Payment',journal:'Journal',contra:'Contra'};
+  var partyLab={sales:'Customer',purchase:'Supplier',receipt:'Received From',payment:'Paid To',journal:'Account',contra:'From Account'};
+  var customers=_.ledgers.filter(l=>l.type==='customer');
+  var suppliers=_.ledgers.filter(l=>l.type==='supplier');
+  var bankCash=_.ledgers.filter(l=>l.type==='bank');
+  var allLedgers=_.ledgers;
+  var partyList=type==='sales'?customers:type==='purchase'?suppliers:allLedgers;
+  var isSP=type==='sales'||type==='purchase';
+  var isSimple=type==='receipt'||type==='payment';
+  var isJC=type==='journal'||type==='contra';
+
+  var partyOpts=partyList.map(l=>`<option ${v&&v.party===l.name?'selected':''}>${l.name}</option>`).join('');
+  var bankOpts=bankCash.map(l=>`<option ${v&&v.pay===l.name?'selected':''}>${l.name}</option>`).join('');
+  var allOpts=allLedgers.map(l=>`<option>${l.name}</option>`).join('');
+  var payModes=`<option value="credit" ${v&&v.pay==='credit'?'selected':''}>Credit</option><option value="cash" ${v&&v.pay==='cash'?'selected':''}>Cash</option><option value="bank" ${v&&v.pay==='bank'?'selected':''}>Bank</option><option value="upi" ${v&&v.pay==='upi'?'selected':''}>UPI</option>`;
+
+  var lineSection='';
+  if(isSP){
+    var linesHtml=(v&&v.lines||[{item:'',qty:1,rate:0,disc:0,gst:12}]).map((l,i)=>vchLineRow(i,l)).join('');
+    lineSection=`<div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px"><strong style="font-size:12px;color:var(--ink2)">Line Items</strong><button class="btn btn-sm" onclick="addVchRow()"><i class="ti ti-plus" aria-hidden="true"></i> Add Row (Alt+R)</button></div>
+    <div class="vch-table"><div class="tbl-wrap"><table style="table-layout:auto"><thead><tr><th style="width:180px">Item</th><th style="width:55px">Qty</th><th style="width:85px">Rate</th><th style="width:60px">Disc%</th><th style="width:55px">GST%</th><th style="width:80px" class="amt">Amount</th><th style="width:30px"></th></tr></thead><tbody id="vch-rows">${linesHtml}</tbody><tfoot><tr class="vch-foot"><td colspan="5" style="text-align:right;padding:7px 8px;font-size:12px">Taxable</td><td class="amt" id="vt-tax" style="padding:7px 8px">₹0.00</td><td></td></tr><tr class="vch-foot"><td colspan="5" style="text-align:right;padding:4px 8px;font-size:12px">GST</td><td class="amt" id="vt-gst" style="padding:4px 8px">₹0.00</td><td></td></tr><tr class="vch-foot"><td colspan="5" style="text-align:right;padding:7px 8px;font-weight:700;font-size:13px">Grand Total</td><td class="amt vch-grand" id="vt-grand" style="padding:7px 8px">₹0.00</td><td></td></tr></tfoot></table></div></div>`;
+  } else if(isSimple){
+    lineSection=`<div class="form-row"><div class="fg"><label>${type==='receipt'?'Received From (Ledger)':'Paid To (Ledger)'} <span class="req">*</span></label><select id="vf-ledger2">${allOpts}</select></div><div class="fg w200"><label>Amount (₹) <span class="req">*</span></label><input type="number" id="vf-amount" value="${v?v.amount:''}" placeholder="0.00" step="0.01"></div></div>
+    <div class="form-row"><div class="fg w200"><label>Payment Account</label><select id="vf-bank">${bankOpts}</select></div></div>`;
+  } else if(isJC){
+    var jLines=(v&&v.lines||[{ledger:'',dr:0,cr:0},{ledger:'',dr:0,cr:0}]);
+    lineSection=`<div style="margin:12px 0 6px;font-size:12px;color:var(--ink2);font-weight:600">Debit and Credit Entries</div>
+    <div class="tbl-wrap"><table style="table-layout:auto"><thead><tr><th>Ledger</th><th style="width:110px" class="amt">Dr Amount</th><th style="width:110px" class="amt">Cr Amount</th><th style="width:30px"></th></tr></thead><tbody id="jc-rows">${jLines.map((l,i)=>`<tr id="jcr-${i}"><td><select class="line-sel" onchange="calcJC()" style="width:100%">${allOpts.replace(`>${l.ledger}<`,` selected>${l.ledger}<`)}</select></td><td><input class="line-inp" type="number" value="${l.dr||''}" placeholder="0" oninput="calcJC()" style="text-align:right"></td><td><input class="line-inp" type="number" value="${l.cr||''}" placeholder="0" oninput="calcJC()" style="text-align:right"></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove();calcJC()"><i class="ti ti-x" aria-hidden="true"></i></button></td></tr>`).join('')}</tbody></table></div>
+    <button class="btn btn-sm" style="margin-top:6px" onclick="addJCRow()"><i class="ti ti-plus" aria-hidden="true"></i> Add Row</button>
+    <div style="margin-top:8px;display:flex;gap:20px;font-size:12px"><span>Dr Total: <strong id="jc-dr">₹0</strong></span><span>Cr Total: <strong id="jc-cr">₹0</strong></span><span id="jc-diff" style="color:var(--amb-t)"></span></div>`;
+  }
+
+  var html=`<div class="modal-h"><span class="modal-t">${isNew?'New':'Edit'} ${typeLab[type]} Voucher</span><button class="btn btn-ghost btn-sm" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body">
+  <div class="form-row">
+    ${isSP||isJC?`<div class="fg"><label>${partyLab[type]} <span class="req">*</span></label><select id="vf-party">${partyOpts}</select></div>`:''}
+    <div class="fg w120"><label>Voucher No</label><input id="vf-no" value="${v?v.id:nextVchId(type)}" readonly></div>
+    <div class="fg w130"><label>Date <span class="req">*</span></label><input type="date" id="vf-date" value="${v?v.date:'2026-06-28'}"></div>
+  </div>
+  ${isSP?`<div class="form-row"><div class="fg w180"><label>Payment Mode</label><select id="vf-pay">${payModes}</select></div><div class="fg"><label>Ref / PO No</label><input id="vf-ref" value="${v&&v.ref||''}" placeholder="Reference number"></div></div>`:''}
+  <div class="form-row"><div class="fg"><label>Narration</label><input id="vf-narration" value="${v?v.narration:''}" placeholder="Optional note"></div></div>
+  ${lineSection}
+  </div>
+  <div class="modal-foot">
+    ${!isNew?`<button class="btn btn-red btn-sm" onclick="deleteVchFromModal()"><i class="ti ti-trash" aria-hidden="true"></i> Delete</button>`:''}
+    <button class="btn" onclick="closeModal()">Cancel (Esc)</button>
+    <button class="btn btn-grn" onclick="saveVoucher('draft')"><i class="ti ti-device-floppy" aria-hidden="true"></i> Draft</button>
+    <button class="btn btn-p" onclick="saveVoucher('posted')"><i class="ti ti-check" aria-hidden="true"></i> Save and Post (Ctrl+S)</button>
+  </div>`;
+  openModal(html);
+  vchRowCount=(v&&v.lines?v.lines.length:1);
+  setTimeout(()=>{
+    if(isSP||isJC){var ps=document.getElementById('vf-party');if(ps&&v)ps.value=v.party;}
+    if(isSP){updateVchTotals();}
+    if(isJC){calcJC();}
+    var first=document.querySelector('#MODALS select,#MODALS input:not([readonly])');if(first)first.focus();
+  },60);
+}
+
+function vchLineRow(idx,l){
+  var itemOpts=_.items.map(i=>`<option value="${i.id}" data-rate="${i.saleRate}" data-gst="${i.gst}" ${i.name===l.item?'selected':''}>${i.name}</option>`).join('');
+  return`<tr id="vrl-${idx}"><td><select class="line-sel" id="vi-item-${idx}" onchange="onItemSel(${idx})" style="width:170px"><option value="">Select item…</option>${itemOpts}</select></td><td><input class="line-inp" type="number" id="vi-qty-${idx}" value="${l.qty||1}" min="1" oninput="calcVchRow(${idx})" style="width:50px;text-align:right"></td><td><input class="line-inp" type="number" id="vi-rate-${idx}" value="${l.rate||0}" step="0.01" oninput="calcVchRow(${idx})" style="width:80px;text-align:right"></td><td><input class="line-inp" type="number" id="vi-disc-${idx}" value="${l.disc||0}" min="0" max="100" step="0.1" oninput="calcVchRow(${idx})" style="width:50px;text-align:right"></td><td><select class="line-sel" id="vi-gst-${idx}" onchange="calcVchRow(${idx})" style="width:52px"><option value="0" ${l.gst===0?'selected':''}>0%</option><option value="5" ${l.gst===5?'selected':''}>5%</option><option value="12" ${l.gst===12?'selected':''}>12%</option><option value="18" ${l.gst===18?'selected':''}>18%</option><option value="28" ${l.gst===28?'selected':''}>28%</option></select></td><td class="amt" id="vi-amt-${idx}" style="font-weight:600;padding:6px 8px">₹0.00</td><td><button class="btn btn-ghost btn-sm" onclick="removeVchRow(${idx})"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>`;
+}
+
+function addVchRow(){
+  var idx=vchRowCount++;
+  var tbody=document.getElementById('vch-rows');
+  if(!tbody)return;
+  var tr=document.createElement('tr');
+  tr.id='vrl-'+idx;
+  tr.innerHTML=vchLineRow(idx,{}).split(`id="vrl-${idx}"`)[1].replace(/^[^>]*>/,'');
+  tbody.insertAdjacentHTML('beforeend',vchLineRow(idx,{item:'',qty:1,rate:0,disc:0,gst:12}));
+  updateVchTotals();
+}
+
+function removeVchRow(idx){
+  var r=document.getElementById('vrl-'+idx);
+  if(r)r.remove();
+  updateVchTotals();
+}
+
+function onItemSel(idx){
+  var sel=document.getElementById('vi-item-'+idx);
+  var opt=sel&&sel.options[sel.selectedIndex];
+  if(!opt||!opt.value)return;
+  var item=_.items.find(i=>i.id==opt.value);
+  if(!item)return;
+  var rateEl=document.getElementById('vi-rate-'+idx);
+  var gstEl=document.getElementById('vi-gst-'+idx);
+  if(rateEl)rateEl.value=(editVchType==='purchase'?item.purRate:item.saleRate).toFixed(2);
+  if(gstEl)gstEl.value=item.gst;
+  calcVchRow(idx);
+}
+
+function calcVchRow(idx){
+  var qty=parseFloat((document.getElementById('vi-qty-'+idx)||{}).value)||0;
+  var rate=parseFloat((document.getElementById('vi-rate-'+idx)||{}).value)||0;
+  var disc=parseFloat((document.getElementById('vi-disc-'+idx)||{}).value)||0;
+  var gst=parseFloat(((document.getElementById('vi-gst-'+idx)||{}).value)||0);
+  var taxable=qty*rate*(1-disc/100);
+  var total=taxable*(1+gst/100);
+  var el=document.getElementById('vi-amt-'+idx);
+  if(el)el.textContent=fmt(total);
+  updateVchTotals();
+}
+
+function updateVchTotals(){
+  var rows=document.querySelectorAll('#vch-rows tr');
+  var tax=0,gst=0;
+  rows.forEach(tr=>{
+    var id=tr.id.replace('vrl-','');
+    var qty=parseFloat((document.getElementById('vi-qty-'+id)||{}).value)||0;
+    var rate=parseFloat((document.getElementById('vi-rate-'+id)||{}).value)||0;
+    var disc=parseFloat((document.getElementById('vi-disc-'+id)||{}).value)||0;
+    var g=parseFloat(((document.getElementById('vi-gst-'+id)||{}).value)||0);
+    var t=qty*rate*(1-disc/100);
+    tax+=t;gst+=t*g/100;
+  });
+  var te=document.getElementById('vt-tax');var ge=document.getElementById('vt-gst');var gr=document.getElementById('vt-grand');
+  if(te)te.textContent=fmt(tax);if(ge)ge.textContent=fmt(gst);if(gr)gr.textContent=fmt(tax+gst);
+}
+
+function addJCRow(){
+  var allOpts=_.ledgers.map(l=>`<option>${l.name}</option>`).join('');
+  var tbody=document.getElementById('jc-rows');
+  var idx=tbody.children.length;
+  tbody.insertAdjacentHTML('beforeend',`<tr id="jcr-${idx}"><td><select class="line-sel" onchange="calcJC()" style="width:100%">${allOpts}</select></td><td><input class="line-inp" type="number" placeholder="0" oninput="calcJC()" style="text-align:right"></td><td><input class="line-inp" type="number" placeholder="0" oninput="calcJC()" style="text-align:right"></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove();calcJC()"><i class="ti ti-x" aria-hidden="true"></i></button></td></tr>`);
+}
+
+function calcJC(){
+  var rows=document.querySelectorAll('#jc-rows tr');
+  var dr=0,cr=0;
+  rows.forEach(tr=>{
+    var inputs=tr.querySelectorAll('input');
+    dr+=parseFloat(inputs[0]&&inputs[0].value)||0;
+    cr+=parseFloat(inputs[1]&&inputs[1].value)||0;
+  });
+  var de=document.getElementById('jc-dr');var ce=document.getElementById('jc-cr');var df=document.getElementById('jc-diff');
+  if(de)de.textContent=fmt(dr);if(ce)ce.textContent=fmt(cr);
+  if(df)df.textContent=Math.abs(dr-cr)<0.01?'Balanced ✓':`Diff: ${fmt(Math.abs(dr-cr))}`;
+  if(df)df.style.color=Math.abs(dr-cr)<0.01?'var(--grn-t)':'var(--amb-t)';
+}
+
+function saveVoucher(status_){
+  var type=editVchType;
+  var isSP=type==='sales'||type==='purchase';
+  var isSimple=type==='receipt'||type==='payment';
+  var isJC=type==='journal'||type==='contra';
+  var no=(document.getElementById('vf-no').value||'').trim();
+  var date=(document.getElementById('vf-date').value||'').trim();
+  if(!date){toast('Enter voucher date',false);return;}
+  var narration=(document.getElementById('vf-narration')||{}).value||'';
+  var pay=(document.getElementById('vf-pay')||{}).value||'credit';
+  var party=(document.getElementById('vf-party')||{}).value||'';
+  var newV={id:no,date,narration,status:status_};
+  if(isSP){
+    if(!party){toast('Select a party',false);return;}
+    var rows=document.querySelectorAll('#vch-rows tr');
+    if(!rows.length){toast('Add at least one item',false);return;}
+    var lines=[];
+    rows.forEach(tr=>{
+      var rid=tr.id.replace('vrl-','');
+      var itemSel=document.getElementById('vi-item-'+rid);
+      var opt=itemSel&&itemSel.options[itemSel.selectedIndex];
+      if(!opt||!opt.value)return;
+      var item=_.items.find(i=>i.id==opt.value);
+      lines.push({item:item?item.name:opt.text,qty:parseFloat((document.getElementById('vi-qty-'+rid)||{}).value)||0,rate:parseFloat((document.getElementById('vi-rate-'+rid)||{}).value)||0,disc:parseFloat((document.getElementById('vi-disc-'+rid)||{}).value)||0,gst:parseInt(((document.getElementById('vi-gst-'+rid)||{}).value)||0)});
+    });
+    var tax=lines.reduce((a,l)=>a+l.qty*l.rate*(1-l.disc/100),0);
+    var gstA=lines.reduce((a,l)=>a+l.qty*l.rate*(1-l.disc/100)*l.gst/100,0);
+    newV={...newV,party,pay,ref:(document.getElementById('vf-ref')||{}).value||'',lines,taxable:tax,gstAmt:gstA,total:tax+gstA};
+    if(type==='sales'){
+      lines.forEach(l=>{var it=_.items.find(i=>i.name===l.item);if(it)it.stock=Math.max(0,it.stock-l.qty);});
+    } else {
+      lines.forEach(l=>{var it=_.items.find(i=>i.name===l.item);if(it)it.stock+=l.qty;});
+    }
+  } else if(isSimple){
+    var amt=parseFloat((document.getElementById('vf-amount')||{}).value)||0;
+    if(!amt){toast('Enter amount',false);return;}
+    newV={...newV,ledger:(document.getElementById('vf-ledger2')||{}).value||'',amount:amt,pay:(document.getElementById('vf-bank')||{}).value||'cash'};
+  } else if(isJC){
+    var jrows=document.querySelectorAll('#jc-rows tr');
+    var jlines=[];
+    jrows.forEach(tr=>{
+      var sel=tr.querySelector('select');
+      var inputs=tr.querySelectorAll('input');
+      jlines.push({ledger:sel?sel.value:'',dr:parseFloat(inputs[0]&&inputs[0].value)||0,cr:parseFloat(inputs[1]&&inputs[1].value)||0});
+    });
+    var totJDr=jlines.reduce((a,l)=>a+l.dr,0);
+    var totJCr=jlines.reduce((a,l)=>a+l.cr,0);
+    if(Math.abs(totJDr-totJCr)>0.01){toast('Dr and Cr must balance',false);return;}
+    newV={...newV,party:(document.getElementById('vf-party')||{}).value||'',lines:jlines,total:totJDr};
+  }
+  if(editVchId){
+    var arr=_.vouchers[type];
+    var idx=arr.findIndex(v=>v.id===editVchId);
+    if(idx>=0)arr[idx]=newV;
+  } else {
+    if(!_.vouchers[type])_.vouchers[type]=[];
+    _.vouchers[type].unshift(newV);
+  }
+  closeModal();
+  renderVoucherList(type);
+  toast(status_==='posted'?'Voucher posted — '+no:'Draft saved — '+no);
+}
+
+function deleteVchFromModal(){
+  if(!editVchType||!editVchId)return;
+  if(!confirm('Delete this voucher?'))return;
+  _.vouchers[editVchType]=_.vouchers[editVchType].filter(v=>v.id!==editVchId);
+  closeModal();renderVoucherList(editVchType);toast('Voucher deleted');
+}
+
+/* ======== MODAL HELPERS ======== */
+function openModal(html){
+  var con=document.getElementById('MODALS');
+  con.innerHTML=`<div class="moverlay" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;
+}
+function closeModal(){document.getElementById('MODALS').innerHTML='';}
+function mTab(id,el){
+  var modal=document.querySelector('.modal-body');
+  modal.querySelectorAll('[id^="lt-"],[id^="st-"]').forEach(d=>d.style.display='none');
+  var t=document.getElementById(id);if(t)t.style.display='';
+  modal.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  if(el)el.classList.add('on');
+}
+
+function openCompanyModal(){
+  var c=_.company;
+  var html=`<div class="modal-h"><span class="modal-t">Company Settings</span><button class="btn btn-ghost btn-sm" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body">
+  <div class="form-row"><div class="fg"><label>Company Name</label><input id="cf-name" value="${c.name}"></div></div>
+  <div class="form-row"><div class="fg"><label>GSTIN</label><input id="cf-gstin" value="${c.gstin}" placeholder="24AAAAA0000A1ZA"></div><div class="fg w140"><label>PAN</label><input id="cf-pan" value="${c.pan}"></div></div>
+  <div class="form-row"><div class="fg"><label>Address</label><textarea id="cf-addr">${c.addr}</textarea></div></div>
+  <div class="form-row"><div class="fg w160"><label>State</label><input id="cf-state" value="${c.state}"></div><div class="fg w120"><label>Financial Year</label><input id="cf-fy" value="${c.fy}"></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="saveCompany()">Save</button></div>`;
+  openModal(html);
+}
+function saveCompany(){
+  _.company={name:document.getElementById('cf-name').value,gstin:document.getElementById('cf-gstin').value,pan:document.getElementById('cf-pan').value,addr:document.getElementById('cf-addr').value,state:document.getElementById('cf-state').value,fy:document.getElementById('cf-fy').value};
+  document.querySelector('.sb-co-name').childNodes[2].textContent=' '+_.company.name+' ';
+  closeModal();toast('Company settings saved');
+}
+
+function openGroupForm(){
+  var allGroups=_.groups.map(g=>g.name);
+  var html=`<div class="modal-h"><span class="modal-t">New Account Group</span><button class="btn btn-ghost btn-sm" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body">
+  <div class="form-row"><div class="fg"><label>Group Name <span class="req">*</span></label><input id="gf-name" autofocus placeholder="e.g. Marketing Expenses"></div></div>
+  <div class="form-row"><div class="fg"><label>Under Group</label><select id="gf-under">${allGroups.map(g=>`<option>${g}</option>`).join('')}</select></div><div class="fg w120"><label>Nature</label><select id="gf-nature"><option>Assets</option><option>Liabilities</option><option>Income</option><option>Expenses</option></select></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="saveGroup()">Save Group</button></div>`;
+  openModal(html);setTimeout(()=>document.getElementById('gf-name').focus(),60);
+}
+function saveGroup(){
+  var name=(document.getElementById('gf-name').value||'').trim();
+  if(!name){toast('Group name required',false);return;}
+  _.customGroups.push({name,under:document.getElementById('gf-under').value,nature:document.getElementById('gf-nature').value});
+  closeModal();renderGroups();toast('Group created — '+name);
+}
+
+/* ======== KEYBOARD ======== */
+document.addEventListener('keydown',function(e){
+  var tag=(document.activeElement.tagName||'').toLowerCase();
+  var modal=document.querySelector('.moverlay');
+  if(e.key==='Escape'){if(modal){closeModal();return;}return;}
+  if(e.ctrlKey&&e.key==='s'){e.preventDefault();
+    if(modal){var sb=modal.querySelector('.btn-p');if(sb)sb.click();}
+    return;
+  }
+  if(e.ctrlKey&&e.key==='f'){e.preventDefault();
+    var si=document.getElementById('ledger-search');if(si){si.focus();si.select();}
+    return;
+  }
+  if(e.altKey){
+    if(e.key==='l'||e.key==='L'){e.preventDefault();openLedgerForm();return;}
+    if(e.key==='i'||e.key==='I'){e.preventDefault();openStockForm();return;}
+    if((e.key==='n'||e.key==='N')&&editVchType){e.preventDefault();openVoucherForm(editVchType);return;}
+    if(e.key==='r'||e.key==='R'){e.preventDefault();addVchRow();return;}
+    if(e.key==='N'){e.preventDefault();
+      var vTypes=['sales','purchase','receipt','payment','journal','contra'];
+      if(vTypes.includes(curPg))openVoucherForm(curPg);
+      return;
+    }
+    e.preventDefault();
+    if(e.key==='n'||e.key==='N'){var vts=['sales','purchase','receipt','payment','journal','contra'];if(vts.includes(curPg))openVoucherForm(curPg);}
+    return;
+  }
+  if(tag==='input'||tag==='select'||tag==='textarea')return;
+  var fmap={F1:'dash',F2:'ledger',F3:'stock',F4:'groups',F5:'sales',F6:'purchase',F7:'receipt',F8:'payment',F9:'journal',F10:'contra'};
+  if(fmap[e.key]){
+    e.preventDefault();
+    var pg=fmap[e.key];
+    var ni=document.querySelector(`.ni[data-pg="${pg}"]`);
+    nav(pg,ni);
+  }
+});
+
+/* INIT */
+renderDash();
+renderLedger();
+</script>
